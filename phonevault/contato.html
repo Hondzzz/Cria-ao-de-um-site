@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PhoneVault — formulário de contato com validação, feedback visual e painel dos últimos registros armazenados no localStorage." />
+  <title>PhoneVault — Contato</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="PhoneVault - página inicial">
+        <span class="brand-mark" aria-hidden="true">📱</span>
+        <span class="brand-name">PhoneVault</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="catalogo.html">Catálogo</a>
+        <a class="nav-link" href="contato.html" aria-current="page">Contato</a>
+      </nav>
+
+      <a class="btn btn-ghost" href="catalogo.html">Ver catálogo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-title">Fale com a PhoneVault</h1>
+        <p class="page-subtitle">Envie sua mensagem. Vamos responder o mais rápido possível.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="panel">
+          <h2 class="panel-title">Formulário de Contato</h2>
+
+          <form id="contactForm" class="form" novalidate>
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Nome *</span>
+                <input id="name" class="input" type="text" name="name" placeholder="Seu nome" required minlength="3" />
+                <span class="field-error" id="err-name" aria-live="polite"></span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">E-mail *</span>
+                <input id="email" class="input" type="email" name="email" placeholder="voce@exemplo.com" required />
+                <span class="field-error" id="err-email" aria-live="polite"></span>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Telefone</span>
+                <input id="phone" class="input" type="tel" name="phone" placeholder="(11) 99999-9999" />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Assunto</span>
+                <select id="subject" class="select" name="subject">
+                  <option value="" selected>Selecione...</option>
+                  <option value="suporte">Suporte</option>
+                  <option value="vendas">Vendas</option>
+                  <option value="garantia">Garantia</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Mensagem *</span>
+              <textarea id="message" class="textarea" name="message" placeholder="Digite sua mensagem" required minlength="10"></textarea>
+              <span class="field-error" id="err-message" aria-live="polite"></span>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+              <button class="btn btn-secondary" type="reset">Limpar</button>
+            </div>
+
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="panel panel-secondary">
+          <h2 class="panel-title">Últimos registros</h2>
+          <p class="panel-subtitle">Simulamos backend usando <code>localStorage</code>.</p>
+
+          <div id="messagesList" class="messages-list" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><span aria-hidden="true">🔒</span> PhoneVault</p>
+        <p class="footer-text">© <span id="year"></span> PhoneVault. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="contato.html">Contato</a>
+      </div>
+
+      <div class="footer-social" aria-label="Redes sociais">
+        <a class="social-link" href="#" aria-label="Instagram"><span aria-hidden="true">📷</span> Instagram</a>
+        <a class="social-link" href="#" aria-label="YouTube"><span aria-hidden="true">▶️</span> YouTube</a>
+        <a class="social-link" href="#" aria-label="X / Twitter"><span aria-hidden="true">𝕏</span> X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/contato.js"></script>
+  <script>
+    (function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      if (typeof window.initContact === 'function') window.initContact();
+    })();
+  </script>
+</body>
+</html>
+

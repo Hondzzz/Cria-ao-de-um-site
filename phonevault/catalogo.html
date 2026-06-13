@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PhoneVault — catálogo de celulares com filtros por marca, faixa de preço, ordenação, busca em tempo real, modal de detalhes e favoritos." />
+  <title>PhoneVault — Catálogo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="PhoneVault - página inicial">
+        <span class="brand-mark" aria-hidden="true">📱</span>
+        <span class="brand-name">PhoneVault</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="catalogo.html" aria-current="page">Catálogo</a>
+        <a class="nav-link" href="contato.html">Contato</a>
+      </nav>
+
+      <a class="btn btn-ghost" href="contato.html">Falar com a equipe</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-title">Catálogo de Celulares</h1>
+        <p class="page-subtitle">Filtre por marca, faixa de preço, ordene e encontre em segundos.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="toolbar-left">
+            <label class="field">
+              <span class="field-label">Busca por nome</span>
+              <input id="searchInput" class="input" type="search" placeholder="Ex.: iPhone, Galaxy, Redmi..." autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="field">
+              <span class="field-label">Marca</span>
+              <select id="marcaSelect" class="select">
+                <option value="all">Todas</option>
+                <option value="Apple">Apple</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Motorola">Motorola</option>
+                <option value="Xiaomi">Xiaomi</option>
+              </select>
+            </label>
+
+            <div class="field price-field">
+              <span class="field-label">Preço máximo: <span id="priceMaxLabel">R$ 8000</span></span>
+              <input id="priceRange" class="range" type="range" min="1000" max="9000" step="100" value="9000" />
+              <div class="range-hints">
+                <span>R$ 1.000</span>
+                <span>R$ 9.000</span>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Ordenação</span>
+              <select id="orderSelect" class="select">
+                <option value="asc">Menor → Maior</option>
+                <option value="desc">Maior → Menor</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="catalog-meta" aria-live="polite">
+          <span id="resultsCount">Carregando...</span>
+          <span class="meta-sep" aria-hidden="true">•</span>
+          <button id="viewFavoritesBtn" class="btn btn-chip" type="button">Ver favoritos</button>
+        </div>
+
+        <div class="cards-grid" id="productsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalhes -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close="true"></div>
+
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close="true" aria-label="Fechar modal">✕</button>
+
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modalImage" alt="Imagem do produto" src="" />
+        </div>
+        <div class="modal-content">
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalBrand" class="modal-brand"></p>
+
+          <div class="modal-rating" id="modalRating"></div>
+          <div class="modal-price-row">
+            <span class="modal-price" id="modalPrice"></span>
+            <span class="modal-stock">Estoque: Em destaque</span>
+          </div>
+
+          <div class="modal-specs" id="modalSpecs"></div>
+
+          <div class="modal-actions">
+            <button id="modalFavBtn" class="btn btn-primary" type="button">★ Favoritar</button>
+            <a class="btn btn-secondary" href="contato.html">Pedir suporte</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><span aria-hidden="true">🔒</span> PhoneVault</p>
+        <p class="footer-text">© <span id="year"></span> PhoneVault. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="contato.html">Contato</a>
+      </div>
+
+      <div class="footer-social" aria-label="Redes sociais">
+        <a class="social-link" href="#" aria-label="Instagram"><span aria-hidden="true">📷</span> Instagram</a>
+        <a class="social-link" href="#" aria-label="YouTube"><span aria-hidden="true">▶️</span> YouTube</a>
+        <a class="social-link" href="#" aria-label="X / Twitter"><span aria-hidden="true">𝕏</span> X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/filtro.js"></script>
+  <script>
+    // Inicialização do modal e favoritos a partir dos módulos.
+    (function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Delegação de eventos do grid
+      const grid = document.getElementById('productsGrid');
+
+      function openModal(produto) {
+        const modal = document.getElementById('productModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBrand = document.getElementById('modalBrand');
+        const modalRating = document.getElementById('modalRating');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalImage = document.getElementById('modalImage');
+        const modalSpecs = document.getElementById('modalSpecs');
+        const favBtn = document.getElementById('modalFavBtn');
+
+        modalTitle.textContent = produto.nome;
+        modalBrand.textContent = produto.marca;
+        modalPrice.textContent = window.formatMoneyBRL(produto.preco);
+        modalImage.src = produto.imagem;
+        modalImage.alt = produto.nome;
+
+        const ratingStars = '★'.repeat(Math.floor(produto.avaliacao));
+        const ratingDec = produto.avaliacao.toFixed(1).replace('.', ',');
+        modalRating.innerHTML = `<span aria-hidden="true">${ratingStars}</span><span>${ratingDec}</span>`;
+
+        const specsHtml = Object.entries(produto.specs)
+          .map(([k, v]) => `<div class="spec"><span class="spec-k">${k}</span><span class="spec-v">${v}</span></div>`)
+          .join('');
+        modalSpecs.innerHTML = specsHtml;
+
+        // Atualiza botão de favorito
+        const isFav = window.favorites.has(String(produto.id));
+        favBtn.textContent = isFav ? '★ Favorito' : '★ Favoritar';
+        favBtn.onclick = function () {
+          window.toggleFavorite(produto.id);
+          const nowIsFav = window.favorites.has(String(produto.id));
+          favBtn.textContent = nowIsFav ? '★ Favorito' : '★ Favoritar';
+          // re-render do grid se existir (para refletir ícone)
+          if (typeof window.refreshGridUI === 'function') window.refreshGridUI();
+        };
+
+        modal.dataset.productId = String(produto.id);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('productModal');
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      // Modal: close
+      const modal = document.getElementById('productModal');
+      modal.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        if (target.matches('[data-close="true"], .modal-close')) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      // Clique em "Ver detalhes" abre modal
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-details-id]');
+        if (!btn) return;
+        const id = Number(btn.getAttribute('data-details-id'));
+        const produto = window.PRODUTOS.find((p) => p.id === id);
+        if (produto) openModal(produto);
+      });
+
+      // Após módulos terem renderizado o grid, habilita eventos
+      if (typeof window.initCatalog === 'function') window.initCatalog();
+
+      // Se a renderização já ocorreu, pode atualizar contagem e UI
+      if (typeof window.refreshGridUI === 'function') window.refreshGridUI();
+    })();
+  </script>
+</body>
+</html>
+
