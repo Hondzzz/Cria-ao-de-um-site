@@ -29,6 +29,7 @@
         <a class="nav-link" href="contato.html">Contato</a>
       </nav>
 
+      <button id="themeToggle" class="btn btn-ghost" type="button">☾ Modo escuro</button>
       <a class="btn btn-ghost" href="catalogo.html">Ver Catálogo</a>
     </div>
   </header>
@@ -143,11 +144,16 @@
   <!-- Dados compartilhados do catálogo -->
   <script src="js/produtos.js"></script>
   <script src="js/filtro.js"></script>
+  <script src="js/modoTema.js"></script>
+
   <script>
     // Hero: render de destaques e countdown.
     // Mantido inline por simplicidade na landing.
     (function () {
       const yearEl = document.getElementById('year');
+
+      if (typeof window.initThemeToggle === 'function') window.initThemeToggle();
+
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
       // Destaques: top 3 (primeiros do array por avaliação/ordem)

@@ -28,6 +28,7 @@
         <a class="nav-link" href="contato.html">Contato</a>
       </nav>
 
+      <button id="themeToggle" class="btn btn-ghost" type="button">☾ Modo escuro</button>
       <a class="btn btn-ghost" href="contato.html">Falar com a equipe</a>
     </div>
   </header>
@@ -99,6 +100,8 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" type="button" data-close="true" aria-label="Fechar modal">✕</button>
 
+      <button id="modalBackBtn" class="btn btn-secondary modal-back" type="button">◀ Voltar</button>
+
       <div class="modal-body">
         <div class="modal-media">
           <img id="modalImage" alt="Imagem do produto" src="" />
@@ -148,10 +151,16 @@
   <script src="js/produtos.js"></script>
   <script src="js/carrinho.js"></script>
   <script src="js/filtro.js"></script>
+  <script src="js/modoTema.js"></script>
+
   <script>
     // Inicialização do modal e favoritos a partir dos módulos.
     (function () {
+
       const yearEl = document.getElementById('year');
+
+      if (typeof window.initThemeToggle === 'function') window.initThemeToggle();
+
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
       // Delegação de eventos do grid
@@ -206,6 +215,11 @@
         document.body.style.overflow = '';
       }
 
+      // Botão voltar (fecha o modal)
+      const modalBackBtn = document.getElementById('modalBackBtn');
+      if (modalBackBtn) modalBackBtn.addEventListener('click', closeModal);
+
+
       // Modal: close
       const modal = document.getElementById('productModal');
       modal.addEventListener('click', (e) => {
@@ -218,12 +232,21 @@
         if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
       });
 
-      // Clique em "Ver detalhes" abre modal
+      // Clique na imagem ou no nome abre modal (também mantém o botão "Ver detalhes")
       grid.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-details-id]');
-        if (!btn) return;
-        const id = Number(btn.getAttribute('data-details-id'));
-        const produto = window.PRODUTOS.find((p) => p.id === id);
+        const clickedCard = e.target.closest('.product-card');
+        if (!clickedCard) return;
+
+        const clickedId = Number(clickedCard.id.replace('produto-', ''));
+        if (!clickedId) return;
+
+        const isDetails = !!e.target.closest('[data-details-id]');
+        const isImage = !!e.target.closest('.product-media img');
+        const isName = !!e.target.closest('.product-name');
+
+        if (!isDetails && !isImage && !isName) return;
+
+        const produto = window.PRODUTOS.find((p) => p.id === clickedId);
         if (produto) openModal(produto);
       });
 

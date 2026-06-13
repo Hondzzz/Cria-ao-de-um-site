@@ -4,12 +4,79 @@
   --card: #1A1A2E;
   --text: #F0F0F0;
   --accent2: #FF6B35;
+}
 
+/* Tema claro */
+html[data-theme="light"] {
+  --bg: #F6F7FB;
+  --card: #FFFFFF;
+  --text: #0A0A0A;
+  --accent: #00D4FF;
+  --accent2: #FF6B35;
+}
+
+body[data-theme="light"], html[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body[data-theme="light"] .site-header,
+html[data-theme="light"] body .site-header {
+  background: rgba(246, 247, 251, 0.9);
+  border-bottom-color: rgba(10, 10, 10, 0.08);
+}
+
+body[data-theme="light"] .nav-link,
+html[data-theme="light"] body .nav-link {
+  color: rgba(10, 10, 10, 0.72);
+}
+
+body[data-theme="light"] .section-subtitle,
+html[data-theme="light"] body .section-subtitle,
+body[data-theme="light"] .page-subtitle,
+html[data-theme="light"] body .page-subtitle,
+body[data-theme="light"] .field-label,
+html[data-theme="light"] body .field-label {
+  color: rgba(10, 10, 10, 0.75);
+}
+
+body[data-theme="light"] .product-card,
+html[data-theme="light"] body .product-card,
+body[data-theme="light"] .benefit-card,
+html[data-theme="light"] body .benefit-card,
+body[data-theme="light"] .catalog-toolbar,
+html[data-theme="light"] body .catalog-toolbar,
+body[data-theme="light"] .panel,
+html[data-theme="light"] body .panel {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(10, 10, 10, 0.08);
+}
+
+body[data-theme="light"] .btn-secondary,
+html[data-theme="light"] body .btn-secondary {
+  background: rgba(10, 10, 10, 0.04);
+  border-color: rgba(10, 10, 10, 0.08);
+}
+
+body[data-theme="light"] .btn-ghost,
+html[data-theme="light"] body .btn-ghost {
+  background: transparent;
+  border-color: rgba(10, 10, 10, 0.16);
+}
+
+body[data-theme="light"] .site-footer,
+html[data-theme="light"] body .site-footer {
+  background: rgba(246, 247, 251, 0.95);
+  border-top-color: rgba(10, 10, 10, 0.08);
+}
+
+:root {
   --radius: 12px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --container: 1100px;
 }
+
 
 body {
   background: var(--bg);
