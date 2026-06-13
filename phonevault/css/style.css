@@ -634,12 +634,29 @@ body {
 }
 
 .modal-media img {
-  height: 360px;
+  /* Imagem inteira sem recorte */
+  height: auto;
   width: 100%;
-  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
   border-radius: 14px;
-  border: 1px solid rgba(255,255,255,0.10);
+  border: 0;
+
+  /* Efeito 3D */
+  transform: perspective(900px) rotateY(-8deg) rotateX(6deg);
+  transform-origin: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  transition: transform 180ms ease;
 }
+
+.modal-media {
+  perspective: 900px;
+}
+
+.modal-media img:hover {
+  transform: perspective(900px) rotateY(-2deg) rotateX(2deg) scale(1.01);
+}
+
 
 .modal-content {
   padding: 10px 8px;
